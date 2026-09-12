@@ -34,21 +34,21 @@ jobs:
       - run: curl -o qiita-original.xml https://qiita.com/popular-items/feed
       - run: npx xslt3 -xsl:qiita.xsl -s:qiita-original.xml -o:qiita-norm.xml
       - name: Filter techblog
-        uses: bishishin/filter-feed-by-likes-action@f3c59732f99af5368ef4e7038a56ffe3c3c56998
+        uses: bishishin/filter-feed-by-likes-action@3349c93a481d7202cf03e6bf7900d1af6a9040e6
         with:
           original: techblog-original.xml
           cache: feed/techblog.xml
           output: techblog.xml
           threshold: ${{ vars.LIKE_THRESHOLD_COMPANY }}
       - name: Filter classmethod
-        uses: bishishin/filter-feed-by-likes-action@v1
+        uses: bishishin/filter-feed-by-likes-action@v2
         with:
           original: classmethod-original.xml
           cache: feed/classmethod.xml
           output: classmethod.xml
           threshold: ${{ vars.LIKE_THRESHOLD_COMPANY }}
       - name: Filter zenn
-        uses: bishishin/filter-feed-by-likes-action@v1.1.2
+        uses: bishishin/filter-feed-by-likes-action@v2.0.0
         with:
           original: zenn-original.xml
           cache: feed/zenn.xml
